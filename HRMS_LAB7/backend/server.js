@@ -12,7 +12,6 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 import connectDB from "./db.js";
 import Student from "./models/student.js";
 import Employee from "./models/employee.js";
-import authRoutes from "./routes/authRoutes.js";
 import hrmsRoutes from "./routes/hrmsRoutes.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -203,8 +202,7 @@ app.get("/test-db", async (req, res) => {
   }
 });
 
-// Mount Auth & HRMS module routes (Leave out JWT, easy & modular)
-app.use("/api/auth", authRoutes);
+// Mount HRMS module routes
 app.use("/api/hrms", hrmsRoutes);
 
 // React SPA fallback when built frontend exists

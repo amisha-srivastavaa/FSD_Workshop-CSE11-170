@@ -4,8 +4,7 @@ import axios from "axios";
 const API = "http://localhost:5000/api/hrms";
 const DEPTS = ["Engineering", "Design", "HR", "QA", "Operations", "Sales"];
 
-export default function EmployeesPage({ user }) {
-  const isAdmin = user?.role === "Admin";
+export default function EmployeesPage() {
 
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -162,11 +161,9 @@ export default function EmployeesPage({ user }) {
           <p>Search, filter, view profiles, assign department &amp; designation, and manage status</p>
         </div>
 
-        {isAdmin && (
-          <button className="btn" onClick={openAdd}>
-            + Add Employee
-          </button>
-        )}
+        <button className="btn" onClick={openAdd}>
+          + Add Employee
+        </button>
       </div>
 
       {notice && (
@@ -248,8 +245,8 @@ export default function EmployeesPage({ user }) {
                     <td>
                       <button
                         className={`badge ${emp.status === "Active" ? "green" : "red"}`}
-                        onClick={() => isAdmin && toggleStatus(emp)}
-                        title={isAdmin ? "Click to toggle Active/Inactive" : ""}
+                        onClick={() => toggleStatus(emp)}
+                        title="Click to toggle Active/Inactive"
                       >
                         {emp.status}
                       </button>
@@ -257,8 +254,8 @@ export default function EmployeesPage({ user }) {
                     <td>
                       <button
                         className={`badge ${emp.attendanceToday === "Present" ? "green" : "red"}`}
-                        onClick={() => isAdmin && toggleAttendance(emp)}
-                        title={isAdmin ? "Click to toggle Present/Absent" : ""}
+                        onClick={() => toggleAttendance(emp)}
+                        title="Click to toggle Present/Absent"
                       >
                         {emp.attendanceToday}
                       </button>
@@ -268,16 +265,12 @@ export default function EmployeesPage({ user }) {
                         <button className="btn-sm" onClick={() => setProfileEmp(emp)}>
                           Profile
                         </button>
-                        {isAdmin && (
-                          <>
-                            <button className="btn-sm" onClick={() => openEdit(emp)}>
-                              Edit
-                            </button>
-                            <button className="btn-sm red" onClick={() => handleDelete(emp)}>
-                              Delete
-                            </button>
-                          </>
-                        )}
+                        <button className="btn-sm" onClick={() => openEdit(emp)}>
+                          Edit
+                        </button>
+                        <button className="btn-sm red" onClick={() => handleDelete(emp)}>
+                          Delete
+                        </button>
                       </div>
                     </td>
                   </tr>

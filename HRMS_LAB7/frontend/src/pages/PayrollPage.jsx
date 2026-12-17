@@ -3,8 +3,7 @@ import axios from "axios";
 
 const API = "http://localhost:5000/api/hrms";
 
-export default function PayrollPage({ user }) {
-  const isAdmin = user?.role === "Admin";
+export default function PayrollPage() {
 
   const [salaries, setSalaries] = useState([]);
   const [history, setHistory] = useState([]);
@@ -95,39 +94,37 @@ export default function PayrollPage({ user }) {
         <div className={`notice ${notice.error ? "error" : ""}`}>{notice.text}</div>
       )}
 
-      {/* Generate Monthly Salary Slip (Admin only) */}
-      {isAdmin && (
-        <div className="card">
-          <h2 className="card-title">Generate Monthly Salary Slips</h2>
-          <form className="toolbar" style={{ marginBottom: 0 }} onSubmit={handleGenerate}>
-            <select
-              className="select"
-              value={empChoice}
-              onChange={(e) => setEmpChoice(e.target.value)}
-            >
-              <option value="all">All Active Employees</option>
-              {salaries.map((s) => (
-                <option key={s.employeeId} value={s.employeeId}>
-                  {s.employeeName} ({s.employeeId})
-                </option>
-              ))}
-            </select>
+      {/* Generate Monthly Salary Slip */}
+      <div className="card">
+        <h2 className="card-title">Generate Monthly Salary Slips</h2>
+        <form className="toolbar" style={{ marginBottom: 0 }} onSubmit={handleGenerate}>
+          <select
+            className="select"
+            value={empChoice}
+            onChange={(e) => setEmpChoice(e.target.value)}
+          >
+            <option value="all">All Active Employees</option>
+            {salaries.map((s) => (
+              <option key={s.employeeId} value={s.employeeId}>
+                {s.employeeName} ({s.employeeId})
+              </option>
+            ))}
+          </select>
 
-            <input
-              type="text"
-              className="input"
-              value={month}
-              onChange={(e) => setMonth(e.target.value)}
-              placeholder="e.g. December 2026"
-              required
-            />
+          <input
+            type="text"
+            className="input"
+            value={month}
+            onChange={(e) => setMonth(e.target.value)}
+            placeholder="e.g. December 2026"
+            required
+          />
 
-            <button type="submit" className="btn">
-              Generate Slip(s)
-            </button>
-          </form>
-        </div>
-      )}
+          <button type="submit" className="btn">
+            Generate Slip(s)
+          </button>
+        </form>
+      </div>
 
       {/* Salary Breakdown Table */}
       <div className="card">
@@ -141,17 +138,17 @@ export default function PayrollPage({ user }) {
                 <th>Allowances</th>
                 <th>Deductions</th>
                 <th>Net Salary</th>
-                {isAdmin && <th>Action</th>}
+                <th>Action</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={isAdmin ? 6 : 5}>Loading salaries...</td>
+                  <td colSpan="6">Loading salaries...</td>
                 </tr>
               ) : salaries.length === 0 ? (
                 <tr>
-                  <td colSpan={isAdmin ? 6 : 5}>No employees found.</td>
+                  <td colSpan="6">No employees found.</td>
                 </tr>
               ) : (
                 salaries.map((item) => (
@@ -168,13 +165,11 @@ export default function PayrollPage({ user }) {
                     <td>
                       <strong>₹{item.netSalary.toLocaleString()}</strong>
                     </td>
-                    {isAdmin && (
-                      <td>
-                        <button className="btn-sm" onClick={() => openEditSalary(item)}>
-                          Define Salary
-                        </button>
-                      </td>
-                    )}
+                    <td>
+                      <button className="btn-sm" onClick={() => openEditSalary(item)}>
+                        Define Salary
+                      </button>
+                    </td>
                   </tr>
                 ))
               )}

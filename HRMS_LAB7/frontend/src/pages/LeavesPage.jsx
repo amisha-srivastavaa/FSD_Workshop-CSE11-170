@@ -3,8 +3,7 @@ import axios from "axios";
 
 const API = "http://localhost:5000/api/hrms";
 
-export default function LeavesPage({ user }) {
-  const isAdmin = user?.role === "Admin";
+export default function LeavesPage() {
 
   const [requests, setRequests] = useState([]);
   const [balances, setBalances] = useState([]);
@@ -213,17 +212,17 @@ export default function LeavesPage({ user }) {
                   <th>Employee</th>
                   <th>Leave Type &amp; Dates</th>
                   <th>Status</th>
-                  {isAdmin && <th>Action</th>}
+                  <th>Action</th>
                 </tr>
               </thead>
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan={isAdmin ? 4 : 3}>Loading leave requests...</td>
+                    <td colSpan="4">Loading leave requests...</td>
                   </tr>
                 ) : filteredRequests.length === 0 ? (
                   <tr>
-                    <td colSpan={isAdmin ? 4 : 3}>No leave requests found.</td>
+                    <td colSpan="4">No leave requests found.</td>
                   </tr>
                 ) : (
                   filteredRequests.map((req) => (
@@ -253,28 +252,26 @@ export default function LeavesPage({ user }) {
                           {req.status}
                         </span>
                       </td>
-                      {isAdmin && (
-                        <td>
-                          {req.status === "Pending" ? (
-                            <div className="btn-row">
-                              <button
-                                className="btn-sm green"
-                                onClick={() => handleDecision(req._id, "Approved")}
-                              >
-                                Approve
-                              </button>
-                              <button
-                                className="btn-sm red"
-                                onClick={() => handleDecision(req._id, "Rejected")}
-                              >
-                                Reject
-                              </button>
-                            </div>
-                          ) : (
-                            <span className="muted">Done</span>
-                          )}
-                        </td>
-                      )}
+                      <td>
+                        {req.status === "Pending" ? (
+                          <div className="btn-row">
+                            <button
+                              className="btn-sm green"
+                              onClick={() => handleDecision(req._id, "Approved")}
+                            >
+                              Approve
+                            </button>
+                            <button
+                              className="btn-sm red"
+                              onClick={() => handleDecision(req._id, "Rejected")}
+                            >
+                              Reject
+                            </button>
+                          </div>
+                        ) : (
+                          <span className="muted">Done</span>
+                        )}
+                      </td>
                     </tr>
                   ))
                 )}
